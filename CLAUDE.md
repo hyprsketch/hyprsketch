@@ -14,6 +14,8 @@ Primeira tarefa:
 3. Propor tecnologia, arquitetura e escopo da primeira versão, com prós, contras e uma recomendação.
 4. Esperar minha aprovação.
 
+**Andamento (2027-01-01):** a proposta está sendo feita em outro chat, e a análise do Shellcraft já foi feita lá. Nenhum código do editor começa antes de eu trazer o formato do projeto.
+
 Sugestões para avaliar, ainda não decididas: Qt com PySide no editor, SVG como formato padrão dos elementos e primeira versão só com a barra.
 
 ## Requisitos do produto
@@ -59,6 +61,30 @@ Planeje estas antes de escrever código que dependa delas:
 - Faça commits pequenos. Só dê push quando eu pedir.
 - Avise se um pedido meu quebrar uma regra ou aumentar muito o escopo.
 
+## Git
+
+**Commit a cada resposta**
+- Ao fim de toda resposta que alterou arquivos, faça um commit. Se nada mudou, não crie commit vazio.
+- Inclua só os arquivos que você alterou nesta tarefa. Não use `git add -A` nem `git add .`.
+- Mensagem em português, curta, dizendo o que mudou. Se ainda não funciona ou não foi testado, comece com `wip:`.
+- Termine a resposta com o hash e a mensagem do commit.
+
+**Push a cada tópico fechado**
+- Um tópico só fecha quando eu confirmar. Quando achar que fechou, pergunte: "Posso fechar este tópico e enviar para o GitHub?"
+- Depois do meu sim, atualize o PROGRESSO.md, faça o commit final e o push da branch atual.
+- Nunca faça push direto na main, merge ou push forçado sem eu pedir.
+
+**Antes de cada commit**
+- O repositório é público. Confira se não há senha, token, chave de API, arquivo `.env` ou dado pessoal. Se houver, pare e me avise.
+
 ## Decisões técnicas
 
-Nenhuma ainda. Registre aqui cada decisão aprovada, com data e motivo em uma linha. Quando houver código, acrescente também os comandos de instalar, rodar e testar.
+Registre aqui cada decisão aprovada, com data e motivo em uma linha. Quando houver código, acrescente também os comandos de instalar, rodar e testar.
+
+### Decisão 1: tecnologia do editor (2027-01-01)
+- Python com PySide6 e interface em Qt Quick (QML). C só em peças pequenas que precisem de desempenho.
+- A prévia roda em processo separado: bwrap > labwc sem tela > Hyprland isolado > Quickshell. A imagem chega por memória compartilhada, e os cliques voltam por mouse virtual.
+- Tudo que vem do isolamento é não confiável: ler por cópia, sem mmap, conferindo tamanho e formato.
+- Mostrar quadros com VideoOutput, nunca desenhar em Python.
+- Conteúdo da comunidade nunca roda no modo com janela comum, que expõe o socket do desktop.
+- Detalhes e limites: docs/previa-isolada.md
