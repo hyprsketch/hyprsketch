@@ -63,6 +63,9 @@ Planeje estas antes de escrever código que dependa delas:
 
 ## Git
 
+**Branches**
+- Todo módulo novo começa em uma branch criada a partir da `main` atualizada.
+
 **Commit a cada resposta**
 - Ao fim de toda resposta que alterou arquivos, faça um commit. Se nada mudou, não crie commit vazio.
 - Inclua só os arquivos que você alterou nesta tarefa. Não use `git add -A` nem `git add .`.
