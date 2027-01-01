@@ -3,7 +3,7 @@
 
 hl.monitor({
     output   = "",
-    mode     = "preferred",
+    mode     = os.getenv("PREVIA_MODO") or "preferred",
     position = "0x0",
     scale    = 1,
 })
@@ -23,9 +23,5 @@ hl.config({
 })
 
 hl.on("hyprland.start", function ()
-    -- O Fedora desliga os console.log do QML por padrão; a regra religa.
-    hl.exec_cmd("qs --no-color --log-times --log-rules qml.debug=true -p /previa/shell/shell.qml > /saida/shell.log 2>&1")
-    if os.getenv("PREVIA_TESTE") == "1" then
-        hl.exec_cmd("bash /previa/teste-interno.sh > /saida/teste.log 2>&1")
-    end
+    hl.exec_cmd("bash /previa/inicio.sh > /saida/inicio.log 2>&1")
 end)
