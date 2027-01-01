@@ -5,9 +5,9 @@
 - [x] Etapa 2: janela comum (aprovada em 2027-01-01)
 - [x] Etapa 3: sem janela (aprovada em 2027-01-01)
 - [x] Etapa 4: PySide6 (aprovada em 2027-01-01)
-- [x] Etapa 5: medições (testes passaram, falta o ok do usuário)
-- [x] Etapa 6: cliques (testes passaram, falta o ok do usuário)
-- [x] Entrega: `RESULTADO.md` (falta o ok do usuário)
+- [x] Etapa 5: medições (aprovada em 2027-01-01)
+- [x] Etapa 6: cliques (aprovada em 2027-01-01)
+- [x] Entrega: `RESULTADO.md` (aprovada em 2027-01-01)
 
 ## Etapa 1 (2027-01-01)
 
