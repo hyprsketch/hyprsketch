@@ -4,7 +4,7 @@
 - [x] Etapa 1: shell de teste
 - [x] Etapa 2: janela comum (aprovada em 2027-01-01)
 - [x] Etapa 3: sem janela
-- [ ] Etapa 4: PySide6
+- [x] Etapa 4: PySide6 (testes passaram, falta o ok do usuário)
 - [ ] Etapa 5: medições
 - [ ] Etapa 6: cliques (opcional)
 - [ ] Entrega: `RESULTADO.md`
@@ -51,3 +51,24 @@ Resultados, em 5 rodadas do zero, todas aprovadas (cerca de 6 s cada, incluindo 
 - **Desktop:** o número de janelas não mudou durante o teste, e a notificação não chegou ao D-Bus do desktop.
 
 Limite: o clique virtual do `wlrctl` não chegou ao botão neste modo. Hipótese, não comprovada: sem mouse permanente, o ponteiro some antes de o shell se ligar a ele. Resolver na etapa 6.
+
+## Etapa 4 (2027-01-01)
+
+Arquivos: `janela.py` e `janela.qml` (janela), `captura.c` (captura contínua, compilada por `construir.sh`).
+
+- Abrir: `./janela.py` (memória compartilhada) ou `./janela.py --captura grim`
+- Print: `capturas/etapa4.png`
+
+Resultados em 1920x1080, com a animação do shell rodando:
+
+- **grim em laço:** cerca de 30 quadros novos por segundo.
+- **Memória compartilhada:** 60 quadros por segundo, lidos e desenhados. É o limite da saída virtual, que roda a 60 Hz.
+- **Carga:** 2 lotes de 6 janelas ao mesmo tempo, 12 de 12 sem erro nem travamento. Com essa carga, a taxa desenhada caiu para entre 31 e 60 depois do primeiro segundo.
+- **Encerramento:** nenhum processo sobrou ao fechar a janela nem ao matar o editor com `kill -9`. Neste último caso sobra a pasta temporária, com cerca de 24 MB em /tmp.
+
+Lições para o editor:
+
+- **Não desenhar com Python na thread do Qt.** A primeira versão usava `QQuickItem.updatePaintNode` em Python. Ela travou em `grabWindow()` (4 de 6 rodadas sob carga) e dava erro de textura apagada. O `VideoOutput` do QtMultimedia resolveu os dois.
+- **Não usar `mmap` no editor para ler a memória do isolamento.** Se o shell encurtasse o arquivo, o editor cairia. A leitura é por cópia, com tamanho e formato conferidos.
+
+Não testado: outra GPU ou driver, mais de um monitor, erro no QML ou queda do shell com a janela aberta (etapa 5) e cliques (etapa 6).

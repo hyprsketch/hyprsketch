@@ -7,6 +7,10 @@ hl.monitor({
     position = "0x0",
     scale    = 1,
 })
+if os.getenv("PREVIA_SEM_JANELA") == "1" then
+    -- A saída provisória do labwc fica ao lado, para não se sobrepor à PREVIA.
+    hl.monitor({ output = "WAYLAND-1", mode = "preferred", position = "1920x0", scale = 1 })
+end
 
 hl.config({
     xwayland = { enabled = false },
