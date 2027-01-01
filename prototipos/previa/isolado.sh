@@ -5,7 +5,7 @@
 #   --sem-janela   etapa 3: 1920x1080 em memória, sem acesso ao desktop
 #   --teste        roda teste-interno.sh lá dentro e fecha sozinho
 # Variáveis: PREVIA_SAIDA (pasta de logs e quadros), PREVIA_CAPTURA (grim ou shm),
-#            PREVIA_GPU (nó de renderização)
+#            PREVIA_SHELL (pasta com shell.qml), PREVIA_GPU (nó de renderização)
 set -euo pipefail
 
 aqui=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
@@ -31,6 +31,9 @@ gpu=${PREVIA_GPU:-/dev/dri/renderD128}
 saida=${PREVIA_SAIDA:-$(mktemp -d "${TMPDIR:-/tmp}/hyprsketch-previa.XXXXXX")}
 echo "Logs em: $saida"
 
+shell=${PREVIA_SHELL:-$aqui/shell}
+[[ -f "$shell/shell.qml" ]] || { echo "Não achei shell.qml em: $shell" >&2; exit 1; }
+
 argumentos=(
     --unshare-all --die-with-parent --new-session --clearenv
     --ro-bind /usr /usr
@@ -43,6 +46,7 @@ argumentos=(
     --perms 0700 --dir /run/previa
     --perms 0700 --dir /casa
     --ro-bind "$aqui" /previa
+    --ro-bind "$shell" /shell
     --bind "$saida" /saida
     --chdir /casa
     --setenv PATH /usr/bin
