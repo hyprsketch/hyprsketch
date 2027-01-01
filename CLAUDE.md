@@ -6,7 +6,7 @@ O público principal é o novato em Linux que nunca abriu um QML. O avançado po
 
 ## Estado atual
 
-A ideia está fechada e ainda não existe código. A tecnologia **não foi escolhida**. Não crie a estrutura do projeto nem instale dependências antes de eu aprovar um plano.
+A ideia está fechada e ainda não existe código. A tecnologia do editor **já foi escolhida** (veja a Decisão 1). Não crie a estrutura do projeto nem instale dependências antes de eu aprovar um plano.
 
 Primeira tarefa:
 1. Analisar o Shellcraft (github.com/tclime-sketch/Shellcraft), que tem proposta parecida.
@@ -16,7 +16,7 @@ Primeira tarefa:
 
 **Andamento (2027-01-01):** a proposta está sendo feita em outro chat, e a análise do Shellcraft já foi feita lá. Nenhum código do editor começa antes de eu trazer o formato do projeto.
 
-Sugestões para avaliar, ainda não decididas: Qt com PySide no editor, SVG como formato padrão dos elementos e primeira versão só com a barra.
+Sugestões para avaliar, ainda não decididas: SVG como formato padrão dos elementos e primeira versão só com a barra.
 
 ## Requisitos do produto
 

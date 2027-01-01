@@ -1,5 +1,7 @@
 # Resultado: prévia isolada (2027-01-01)
 
+> Os scripts e as capturas citados aqui não estão na `main`. Eles ficam em `prototipos/previa/`, na branch `teste/previa-isolada`.
+
 ## Conclusão
 
 **Funciona.** Um editor em PySide6 consegue mostrar, na própria janela, um shell Quickshell real rodando em um Hyprland isolado. Todas as metas foram atingidas nesta máquina, inclusive a etapa opcional de cliques.
