@@ -3,8 +3,8 @@
 - [x] Etapa 0: diagnóstico (ver `DIAGNOSTICO.md`)
 - [x] Etapa 1: shell de teste
 - [x] Etapa 2: janela comum (aprovada em 2027-01-01)
-- [x] Etapa 3: sem janela
-- [x] Etapa 4: PySide6 (testes passaram, falta o ok do usuário)
+- [x] Etapa 3: sem janela (aprovada em 2027-01-01)
+- [x] Etapa 4: PySide6 (aprovada em 2027-01-01)
 - [ ] Etapa 5: medições
 - [ ] Etapa 6: cliques (opcional)
 - [ ] Entrega: `RESULTADO.md`
