@@ -59,6 +59,22 @@ Planeje estas antes de escrever código que dependa delas:
 - Faça commits pequenos. Só dê push quando eu pedir.
 - Avise se um pedido meu quebrar uma regra ou aumentar muito o escopo.
 
+## Git
+
+**Commit a cada resposta**
+- Ao fim de toda resposta que alterou arquivos, faça um commit. Se nada mudou, não crie commit vazio.
+- Inclua só os arquivos que você alterou nesta tarefa. Não use `git add -A` nem `git add .`.
+- Mensagem em português, curta, dizendo o que mudou. Se ainda não funciona ou não foi testado, comece com `wip:`.
+- Termine a resposta com o hash e a mensagem do commit.
+
+**Push a cada tópico fechado**
+- Um tópico só fecha quando eu confirmar. Quando achar que fechou, pergunte: "Posso fechar este tópico e enviar para o GitHub?"
+- Depois do meu sim, atualize o PROGRESSO.md, faça o commit final e o push da branch atual.
+- Nunca faça push direto na main, merge ou push forçado sem eu pedir.
+
+**Antes de cada commit**
+- O repositório é público. Confira se não há senha, token, chave de API, arquivo `.env` ou dado pessoal. Se houver, pare e me avise.
+
 ## Decisões técnicas
 
 Nenhuma ainda. Registre aqui cada decisão aprovada, com data e motivo em uma linha. Quando houver código, acrescente também os comandos de instalar, rodar e testar.
