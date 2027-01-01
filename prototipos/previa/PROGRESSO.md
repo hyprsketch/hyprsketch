@@ -2,7 +2,7 @@
 
 - [x] Etapa 0: diagnóstico (ver `DIAGNOSTICO.md`)
 - [x] Etapa 1: shell de teste
-- [ ] Etapa 2: janela comum (testes automáticos passaram, falta o clique com o mouse real e o ok)
+- [x] Etapa 2: janela comum (aprovada em 2027-01-01)
 - [ ] Etapa 3: sem janela
 - [ ] Etapa 4: PySide6
 - [ ] Etapa 5: medições
@@ -24,7 +24,7 @@ Resultados:
 
 - **Barra:** aparece na captura feita dentro do isolamento.
 - **Notificação:** chegou ao shell isolado. Um monitor no D-Bus do desktop não a viu, e viu a chamada de controle.
-- **Clique:** com ponteiro virtual, 2 cliques enviados e 2 recebidos em 3 de 4 rodadas com o teste corrigido. Em uma rodada nenhum chegou: o cursor saiu do lugar durante o teste, provavelmente pelo mouse real sobre a janela. Falta testar com o mouse real.
+- **Clique:** com ponteiro virtual, 2 cliques enviados e 2 recebidos em 3 de 4 rodadas com o teste corrigido. Em uma rodada nenhum chegou: o cursor saiu do lugar durante o teste, provavelmente pelo mouse real sobre a janela. Com o mouse real, o contador subiu em todos os cliques (confirmado pelo usuário).
 - **Workspaces:** o Quickshell percebeu a troca do workspace 1 para o 3.
 - **Isolamento:** sem `/home`, só a interface de rede `lo`, só `renderD128` em `/dev/dri`, D-Bus próprio.
 - **Desktop:** Hyprland e Quickshell continuaram com os mesmos PIDs, e nenhum processo do teste sobrou.
