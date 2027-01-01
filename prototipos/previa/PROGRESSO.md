@@ -5,9 +5,9 @@
 - [x] Etapa 2: janela comum (aprovada em 2027-01-01)
 - [x] Etapa 3: sem janela (aprovada em 2027-01-01)
 - [x] Etapa 4: PySide6 (aprovada em 2027-01-01)
-- [ ] Etapa 5: medições
-- [ ] Etapa 6: cliques (opcional)
-- [ ] Entrega: `RESULTADO.md`
+- [x] Etapa 5: medições (testes passaram, falta o ok do usuário)
+- [x] Etapa 6: cliques (testes passaram, falta o ok do usuário)
+- [x] Entrega: `RESULTADO.md` (falta o ok do usuário)
 
 ## Etapa 1 (2027-01-01)
 
@@ -50,7 +50,7 @@ Resultados, em 5 rodadas do zero, todas aprovadas (cerca de 6 s cada, incluindo 
 - **Pasta pessoal:** invisível. Um arquivo falso criado nela abria fora e não existia dentro, nem por `/proc/1/root`. Só `prototipos/previa` entra, em leitura; a tentativa de escrita foi recusada.
 - **Desktop:** o número de janelas não mudou durante o teste, e a notificação não chegou ao D-Bus do desktop.
 
-Limite: o clique virtual do `wlrctl` não chegou ao botão neste modo. Hipótese, não comprovada: sem mouse permanente, o ponteiro some antes de o shell se ligar a ele. Resolver na etapa 6.
+Limite: o clique virtual do `wlrctl` não chegou ao botão neste modo. Hipótese, não comprovada: sem mouse permanente, o ponteiro some antes de o shell se ligar a ele. Resolvido na etapa 6: o Hyprland só anuncia o mouse no primeiro evento.
 
 ## Etapa 4 (2027-01-01)
 
@@ -72,3 +72,7 @@ Lições para o editor:
 - **Não usar `mmap` no editor para ler a memória do isolamento.** Se o shell encurtasse o arquivo, o editor cairia. A leitura é por cópia, com tamanho e formato conferidos.
 
 Não testado: outra GPU ou driver, mais de um monitor, erro no QML ou queda do shell com a janela aberta (etapa 5) e cliques (etapa 6).
+
+## Etapas 5 e 6 (2027-01-01)
+
+Metas, medições e limites estão em `RESULTADO.md`. Arquivos novos: `previa.py` (motor), `ponteiro.c` (mouse virtual) e `testar-etapas56.py` (testes). Os testes das etapas 2 e 3 foram repetidos depois das mudanças e passaram.
